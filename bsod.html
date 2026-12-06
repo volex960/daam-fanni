@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شاشة الموت الزرقاء BSOD: إزاي تقرأ كود الخطأ وتحدد السبب | دعم فني بالعربي</title>
+<meta name="description" content="شرح شاشة الموت الزرقاء في ويندوز: قراءة كود التوقف، سجل الأحداث، أدوات الفحص، ومتى تكون المشكلة هاردوير.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volex960.github.io/daam-fanni/bsod.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دعم فني بالعربي">
+<meta property="og:title" content="شاشة الموت الزرقاء BSOD: إزاي تقرأ كود الخطأ وتحدد السبب | دعم فني بالعربي">
+<meta property="og:description" content="شرح شاشة الموت الزرقاء في ويندوز: قراءة كود التوقف، سجل الأحداث، أدوات الفحص، ومتى تكون المشكلة هاردوير.">
+<meta property="og:url" content="https://volex960.github.io/daam-fanni/bsod.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="دعم فني بالعربي" href="feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "شاشة الموت الزرقاء BSOD: إزاي تقرأ كود الخطأ وتحدد السبب", "description": "شرح شاشة الموت الزرقاء في ويندوز: قراءة كود التوقف، سجل الأحداث، أدوات الفحص، ومتى تكون المشكلة هاردوير.", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "inLanguage": "ar", "author": {"@type": "Organization", "name": "فريق دعم فني بالعربي"}, "publisher": {"@type": "Organization", "name": "دعم فني بالعربي"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://volex960.github.io/daam-fanni/bsod.html"}}</script>
+<style>
+:root{--bg:#ffffff;--ink:#101c2c;--muted:#54657a;--accent:#1b5fb0;--accent2:#123f75;--soft:#f0f5fb;--line:#d8e3f0;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif;font-size:17px;line-height:1.9}
+a{color:var(--accent2)}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.brand{font-weight:700;font-size:20px;color:var(--accent2);text-decoration:none;line-height:1.3}
+.tagline{color:var(--muted);font-size:13px;display:block;font-weight:400}
+nav.main{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--accent);color:var(--accent2)}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.35;margin:.2em 0 .3em}
+h2{font-size:23px;line-height:1.4;margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1em}
+li{margin:.3em 0}
+img{max-width:100%;height:auto}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:26px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.cards{list-style:none;padding:0;margin:0}
+.cards li{border-bottom:1px solid var(--line);padding:16px 0}
+.cards li:last-child{border-bottom:0}
+.cards .cat{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.cards h3{margin:4px 0 6px;font-size:20px}
+.cards h3 a{text-decoration:none;color:var(--ink)}
+.cards h3 a:hover{color:var(--accent)}
+.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.meta span+span:before{content:" • ";margin:0 6px}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+article th{background:var(--soft)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;direction:ltr}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+.callout p:last-child{margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.related h2{font-size:18px;border:0;margin:0 0 10px}
+.related ul{margin:0}
+.sibling{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:26px 0 0;font-size:15px}
+.sibling p{margin:0}
+footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--muted)}
+footer.site .wrap{padding:20px 18px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:25px}
+  .hero h1{font-size:22px}
+  nav.main{width:100%;margin:6px 0 0;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">دعم فني بالعربي<span class="tagline">حلول عملية لأعطال الكمبيوتر والشبكة والويندوز</span></a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="articles.html" aria-current="page">الأعطال والحلول</a><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<p class="meta"><span>ويندوز</span><span>2026-11-24</span><span>3 دقائق قراءة</span></p>
+<h1>شاشة الموت الزرقاء BSOD: إزاي تقرأ كود الخطأ وتحدد السبب</h1>
+<p>الشاشة الزرقاء مش رسالة عشوائية، هي ويندوز بيقولك "وقفت علشان أحمي ملفاتك". الكود اللي عليها هو أهم معلومة، ومن غير ما تقراه هتفضل تجرب حلول عشوائية.</p>
+<h2>أول خطوتين بعد الشاشة الزرقاء</h2>
+<ol>
+<li><strong>صوّر الشاشة بالموبايل</strong> لو ظاهرة. الكود اللي تحت زي <code>CRITICAL_PROCESS_DIED</code> أو <code>IRQL_NOT_LESS_OR_EQUAL</code> هو مفتاح الحل.</li>
+<li><strong>لو الجهاز بيعيد التشغيل بسرعة</strong>، اطفي إعادة التشغيل التلقائية:
+   - Settings → System → About → Advanced system settings → Startup and Recovery → Settings → شيل علامة <strong>Automatically restart</strong>.</li>
+</ol>
+<h2>من فين تجيب الكود لو فاتك</h2>
+<p>افتح <strong>Event Viewer</strong> (<code>eventvwr.msc</code>) → Windows Logs → <strong>System</strong> → فلتر على <strong>Critical</strong> و<strong>Error</strong>. ابحث عن الحدث رقم <strong>41</strong> (Kernel-Power) أو <strong>1001</strong> (BugCheck). في التفاصيل هتلاقي كود التوقف واسم الملف اللي سبب المشكلة.</p>
+<p>أسهل طريقة: نزّل <strong>BlueScreenView</strong> أو <strong>WhoCrashed</strong> (مجانية) وافتحها — بتقرأ ملفات <code>C:\Windows\Minidump</code> وتعرض الكود والملف المسؤول.</p>
+<h2>أشهر الأكواد ومعناها</h2>
+<table>
+<thead>
+<tr>
+<th>الكود</th>
+<th>المعنى الشائع</th>
+<th>أول خطوة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRITICAL_PROCESS_DIED</td>
+<td>عملية أساسية في النظام انهارت</td>
+<td>فحص القرص + sfc</td>
+</tr>
+<tr>
+<td>IRQL_NOT_LESS_OR_EQUAL</td>
+<td>تعريف أو رام</td>
+<td>تحديث/إزالة تعريف حديث</td>
+</tr>
+<tr>
+<td>PAGE_FAULT_IN_NONPAGED_AREA</td>
+<td>رام أو قرص</td>
+<td>فحص الرام</td>
+</tr>
+<tr>
+<td>MEMORY_MANAGEMENT</td>
+<td>رام تالفة أو تعارض</td>
+<td>Windows Memory Diagnostic</td>
+</tr>
+<tr>
+<td>SYSTEM_SERVICE_EXCEPTION</td>
+<td>تعريف أو برنامج أمني</td>
+<td>إزالة أدوات مكافحة الفيروسات التالتة</td>
+</tr>
+<tr>
+<td>KERNEL_SECURITY_CHECK_FAILURE</td>
+<td>ملف نظام تالف</td>
+<td>sfc /scannow + DISM</td>
+</tr>
+<tr>
+<td>UNEXPECTED_STORE_EXCEPTION</td>
+<td>قرص/تخزين</td>
+<td>فحص SMART</td>
+</tr>
+<tr>
+<td>WHEA_UNCORRECTABLE_ERROR</td>
+<td>هاردوير (معالج/رام/كهرباء)</td>
+<td>فحص حرارة وتجربة رام واحدة</td>
+</tr>
+<tr>
+<td>DPC_WATCHDOG_VIOLATION</td>
+<td>تعريف تخزين أو SSD</td>
+<td>تحديث Firmware/تعريف</td>
+</tr>
+</tbody>
+</table>
+<h2>الترتيب العملي للتشخيص</h2>
+<h3>1. هل المشكلة بعد تغيير؟</h3>
+<p>أي شاشة زرقاء بدأت بعد تثبيت تعريف أو برنامج أو تحديث ويندوز → ابدأ من هناك. أدوات الأمان (Antivirus من شركات تالتة) من أشهر الأسباب، خصوصًا لو عندك أكتر من أداة.</p>
+<h3>2. إزالة التعريفات الحديثة</h3>
+<p>Device Manager → كليك يمين على الجهاز اللي شاكك فيه → Properties → Driver → <strong>Roll Back Driver</strong> لو متاح. أو شيل التعريف وأعد التشغيل.</p>
+<h3>3. فحص ملفات النظام</h3>
+<p>من موجه الأوامر كمسؤول:</p>
+<pre><code>sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth
+</code></pre>
+<p>الأولى بتصلّح ملفات النظام، والتانية بتصلّح صورة ويندوز نفسها. شغّل الاتنين بالترتيب وأعد التشغيل.</p>
+<h3>4. فحص الرام</h3>
+<p>اكتب <code>mdsched.exe</code> في البحث → <strong>Windows Memory Diagnostic</strong> → إعادة تشغيل وفحص. لو ظهرت أخطاء، الرام تالفة أو مش مثبتة صح. جرّب شريحة واحدة في المرة (لو عندك أكتر من واحدة) لتحديد التالفة.</p>
+<h3>5. فحص القرص</h3>
+<pre><code>chkdsk C: /f /r
+</code></pre>
+<p>بيحتاج إعادة تشغيل. خد نسخة احتياطية قبلها لو الجهاز بيفصل كتير.</p>
+<h3>6. الحرارة والكهرباء</h3>
+<ul>
+<li>نزّل HWiNFO أو Core Temp وراقب حرارة المعالج تحت الضغط. فوق 95 درجة باستمرار = مشكلة تبريد.</li>
+<li>لابتوب على الشاحن بيفصل؟ جرّب شاحن تاني. البطارية التالفة أو الشاحن الضعيف بيسببوا انهيارات غريبة.</li>
+</ul>
+<h3>7. اختبار الاستقرار</h3>
+<p>لو الشاشة الزرقاء بتحصل في الألعاب أو التصدير فقط، ده غالبًا حمل زائد على المعالج أو الشاشة أو الباور. اختبر بـ OCCT أو Prime95 (بحذر) وراقب الحرارة.</p>
+<h2>لو الشاشة الزرقاء بتحصل عند الإقلاع</h2>
+<ol>
+<li>ادخل <strong>Safe Mode</strong> (اضغط Shift مع Restart من شاشة الدخول).</li>
+<li>لو اشتغل تمام في Safe Mode، فالمشكلة تعريف أو برنامج بيشتغل مع النظام.</li>
+<li>شيل آخر تعريف/برنامج من Safe Mode.</li>
+<li>لو حتى Safe Mode مش بيفتح، جرّب <strong>Startup Repair</strong> من قرص الإصلاح أو أداة الاستعادة.</li>
+</ol>
+<h2>متى تكون المشكلة هاردوير</h2>
+<ul>
+<li>الأكواد بتتكرر بأشكال مختلفة وبتزيد.</li>
+<li>الجهاز بيسخن جدًا أو بيفصل من نفسه.</li>
+<li>رائحة أو صوت من المروحة، أو توقف عند الحركة.</li>
+<li>أخطاء في فحص الرام متكررة.</li>
+</ul>
+<p>في الحالة دي، الترتيب: نسخة احتياطية → فحص رام → فحص قرص → باور سبلاي → لوحة أم. الباور سبلاي الضعيف هو المتهم الخفي في حالات كتير، خصوصًا في أجهزة سطح المكتب.</p>
+<h2>سجل بسيط يساعدك</h2>
+<p>اعمل ملف نصي فيه: التاريخ، الكود، اللي كان شغال، آخر تغيير. لما تتكرر المشكلة، النمط بيبان في 3 سطور. ده أهم من أي أداة.</p>
+<div class="related"><h2>مقالات ذات صلة</h2><ul><li><a href="weak-wifi.html">الواي فاي ضعيف؟ تشخيص منزلي في 10 خطوات</a></li><li><a href="backup-321.html">النسخ الاحتياطي 3-2-1: خطة تحمي ملفاتك من الضياع</a></li><li><a href="malware-signs.html">علامات وجود فيروس أو برنامج تجسس، وإزاي تنظّف الجهاز</a></li></ul></div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+<div class="sibling"><p><strong>مقالات ذات صلة:</strong> <a href="https://volex960.github.io/excel-balaraby/" rel="noopener">إكسل بالعربي</a> — لو شغلك على الكمبيوتر محتاج تقارير وجداول</p></div>
+<p>&copy; 2026 دعم فني بالعربي. جميع الحقوق محفوظة.</p>
+</div></footer>
+</body>
+</html>
